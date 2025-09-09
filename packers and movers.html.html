@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechFinds - Find Your Perfect Tech</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .scroll-mt-24 {
+            scroll-margin-top: 6rem;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex flex-wrap justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-gray-800">TechFinds</a>
+            <div class="relative w-full md:w-auto max-w-xl flex-grow mx-4 mt-2 md:mt-0">
+                <input type="text" id="searchInput" placeholder="Search for a product..." class="w-full px-4 py-2 pl-10 text-gray-700 bg-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition duration-300">
+                <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+            </div>
+            <nav class="hidden md:flex space-x-4">
+                <a href="#phones" class="text-gray-600 hover:text-indigo-500 transition duration-300">Phones</a>
+                <a href="#tablets" class="text-gray-600 hover:text-indigo-500 transition duration-300">Tablets</a>
+                <a href="#laptops" class="text-gray-600 hover:text-indigo-500 transition duration-300">Laptops</a>
+                <a href="#televisions" class="text-gray-600 hover:text-indigo-500 transition duration-300">Televisions</a>
+            </nav>
+            <button class="md:hidden text-gray-600 hover:text-indigo-500 transition duration-300 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Hero Section -->
+        <section class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4">Find Your Perfect Tech</h1>
+            <p class="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto mb-6">Explore our curated selection of mobile phones, tablets, laptops, and televisions. Your ideal device is just a click away.</p>
+        </section>
+
+        <!-- Search Results Section -->
+        <section id="searchResults" class="hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Search Results</h2>
+            <div id="resultsListings" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Search results will be dynamically inserted here -->
+            </div>
+            <p id="noResults" class="text-center text-gray-500 text-lg mt-8 hidden">No products found matching your search.</p>
+        </section>
+
+        <!-- Phones Section -->
+        <section id="phones" class="scroll-mt-24 mb-12">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Mobile Phones</h2>
+            <div id="phoneListings" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Phone cards will be dynamically inserted here -->
+            </div>
+        </section>
+        
+        <!-- Tablets Section -->
+        <section id="tablets" class="scroll-mt-24 mb-12">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Tablets</h2>
+            <div id="tabletListings" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Tablet cards will be dynamically inserted here -->
+            </div>
+        </section>
+
+        <!-- Laptops Section -->
+        <section id="laptops" class="scroll-mt-24 mb-12">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Laptops</h2>
+            <div id="laptopListings" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Laptop cards will be dynamically inserted here -->
+            </div>
+        </section>
+
+        <!-- Televisions Section -->
+        <section id="televisions" class="scroll-mt-24 mb-12">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Televisions</h2>
+            <div id="televisionListings" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Television cards will be dynamically inserted here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white shadow-inner mt-12 py-8">
+        <div class="container mx-auto px-4 text-center text-gray-600">
+            <p>&copy; 2025 TechFinds. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const phoneData = [
+            { name: "Redmi 13C", price: 8999, category: "phone", image: "https://placehold.co/400x400/FFD8D8/A34343?text=Redmi+13C", description: "A solid budget phone with a large display and efficient processor for daily tasks.", features: ["6.74-inch Display", "50MP AI Camera", "5000mAh Battery"] },
+            { name: "Motorola Moto G34 5G", price: 9999, category: "phone", image: "https://placehold.co/400x400/D4F3E7/4A8B6F?text=Moto+G34", description: "Offers a clean Android experience with 5G connectivity at an affordable price point.", features: ["6.5-inch 120Hz Display", "Snapdragon 695", "50MP Camera"] },
+            { name: "Poco M7 Pro 5G", price: 12999, category: "phone", image: "https://placehold.co/400x400/E8E8FF/4E4E8D?text=Poco+M7+Pro", description: "A performance-focused device with a fast processor and high-refresh-rate display.", features: ["6.67-inch AMOLED", "MediaTek Dimensity 7025 Ultra", "5110mAh Battery"] },
+            { name: "iQOO Z9x 5G", price: 13999, category: "phone", image: "https://placehold.co/400x400/C4D7E2/3C5A72?text=iQOO+Z9x", description: "Designed for gamers with a powerful Snapdragon processor and large battery for extended sessions.", features: ["6.72-inch FHD+ IPS", "Snapdragon 6 Gen 1", "6000mAh Battery"] },
+            { name: "OnePlus Nord CE 4 Lite 5G", price: 19999, category: "phone", image: "https://placehold.co/400x400/FFD4B2/8C5A2C?text=OnePlus+CE4", description: "A balanced phone with a smooth OxygenOS experience and fast charging.", features: ["6.67-inch AMOLED", "Snapdragon 695", "5000mAh Battery"] },
+            { name: "Motorola Edge 50 Fusion", price: 19999, category: "phone", image: "https://placehold.co/400x400/A3D0C2/2A6B53?text=Moto+Edge+50", description: "A stylish phone with a curved display, good camera, and clean UI.", features: ["6.7-inch Endless Edge Display", "Snapdragon 7s Gen 2", "50MP Main Camera"] },
+            { name: "Nothing Phone (3a)", price: 24999, category: "phone", image: "https://placehold.co/400x400/F0E6D3/8C7752?text=Nothing+Phone+(3a)", description: "Stands out with its unique Glyph Interface and a clean, bloat-free software experience.", features: ["6.77-inch AMOLED", "Snapdragon 7s Gen 3", "50MP Dual Camera"] },
+            { name: "Redmi Note 14 Pro+", price: 22999, category: "phone", image: "https://placehold.co/400x400/E2D9FF/5D4E88?text=Redmi+Note+14+Pro", description: "A stunning display and fast charging make this a compelling choice for multimedia users.", features: ["6.67-inch 120Hz Display", "MediaTek Dimensity 8300-Ultra", "108MP Camera"] },
+            { name: "Poco F6", price: 24999, category: "phone", image: "https://placehold.co/400x400/FFD8F0/8C5277?text=Poco+F6", description: "The ultimate gaming phone in its segment with a flagship-grade processor.", features: ["6.67-inch AMOLED", "Snapdragon 8s Gen 3", "90W Fast Charging"] },
+            { name: "Realme GT 6T", price: 27999, category: "phone", image: "https://placehold.co/400x400/D3F0F0/528C8C?text=Realme+GT+6T", description: "A powerhouse with an impressive display and top-tier processor for demanding tasks.", features: ["6.78-inch LTPO AMOLED", "Snapdragon 7+ Gen 3", "120W Fast Charging"] },
+            { name: "OnePlus Nord 4", price: 34999, category: "phone", image: "https://placehold.co/400x400/C0E3F0/3E798D?text=OnePlus+Nord+4", description: "A well-rounded phone offering a premium experience with a flagship processor.", features: ["6.74-inch AMOLED", "Snapdragon 8s Gen 3", "50MP OIS Camera"] },
+            { name: "iQOO Neo 10R", price: 31999, category: "phone", image: "https://placehold.co/400x400/F0C6D3/8C5277?text=iQOO+Neo+10R", description: "Built for gaming enthusiasts with a powerful chipset and efficient cooling system.", features: ["6.78-inch AMOLED", "Snapdragon 8s Gen 3", "5000mAh Battery"] },
+            { name: "Google Pixel 8a", price: 49999, category: "phone", image: "https://placehold.co/400x400/FFD8D8/A34343?text=Google+Pixel+8a", description: "The smartest phone with seamless AI integration and the best camera in its class.", features: ["Tensor G3 Chip", "Exceptional Camera", "7 years of OS updates"] },
+            { name: "iPhone SE (3rd Gen)", price: 49900, category: "phone", image: "https://placehold.co/400x400/C1C0BC/525252?text=iPhone+SE", description: "A compact and powerful phone with the A15 Bionic chip and excellent camera capabilities.", features: ["4.7-inch Retina HD", "A15 Bionic Chip", "5G Connectivity"] },
+            { name: "iPhone 14", price: 58999, category: "phone", image: "https://placehold.co/400x400/ADD8E6/00008B?text=iPhone+14", description: "The perfect blend of performance and features with a great camera and all-day battery life.", features: ["6.1-inch Super Retina XDR", "A15 Bionic Chip", "Cinematic Mode"] },
+            { name: "iPhone 15 Pro", price: 134900, category: "phone", image: "https://placehold.co/400x400/E6E6FA/4B0082?text=iPhone+15+Pro", description: "A new standard in flagship phones with a titanium design, A17 Pro chip, and advanced cameras.", features: ["6.1-inch Super Retina XDR", "A17 Pro Chip", "Titanium Design"] },
+            { name: "iPhone 15 Pro Max", price: 159900, category: "phone", image: "https://placehold.co/400x400/D8BFD8/8B008B?text=iPhone+15+Pro+Max", description: "The ultimate iPhone experience with a cinematic display, A17 Pro chip, and professional camera system.", features: ["6.7-inch Super Retina XDR", "A17 Pro Chip", "Dynamic Island"] }
+        ];
+
+        const tabletData = [
+            { name: "Samsung Galaxy Tab S9 FE", price: 34999, category: "tablet", image: "https://placehold.co/400x400/FFD4B2/8C5A2C?text=Galaxy+Tab+S9+FE", description: "A versatile tablet with an S Pen included, perfect for both work and entertainment.", features: ["10.9-inch Display", "S Pen Support", "IP68 Water Resistance"] },
+            { name: "Apple iPad Air (5th Gen)", price: 54900, category: "tablet", image: "https://placehold.co/400x400/A3D0C2/2A6B53?text=iPad+Air", description: "Powered by the M1 chip, offering desktop-level performance in a thin and light design.", features: ["10.9-inch Liquid Retina", "Apple M1 Chip", "Supports Apple Pencil"] },
+            { name: "OnePlus Pad", price: 37999, category: "tablet", image: "https://placehold.co/400x400/F0E6D3/8C7752?text=OnePlus+Pad", description: "A premium tablet with a sleek design and smooth software experience.", features: ["11.61-inch Display", "MediaTek Dimensity 9000", "Dolby Vision"] },
+            { name: "Redmi Pad SE", price: 11999, category: "tablet", image: "https://placehold.co/400x400/E2D9FF/5D4E88?text=Redmi+Pad+SE", description: "An affordable tablet ideal for media consumption and light productivity tasks.", features: ["11-inch FHD+ Display", "Snapdragon 680", "8000mAh Battery"] }
+        ];
+
+        const laptopData = [
+            { name: "HP Pavilion 15", price: 59999, category: "laptop", image: "https://placehold.co/400x400/FFD8F0/8C5277?text=HP+Pavilion", description: "A reliable laptop for everyday use, featuring a powerful Intel processor and a large screen.", features: ["15.6-inch Full HD Display", "Intel Core i5", "8GB RAM, 512GB SSD"] },
+            { name: "Apple MacBook Air M3", price: 114900, category: "laptop", image: "https://placehold.co/400x400/D3F0F0/528C8C?text=MacBook+Air", description: "Thin, light, and powerful with the revolutionary M3 chip, offering exceptional battery life.", features: ["13.6-inch Liquid Retina", "Apple M3 Chip", "Fanless Design"] },
+            { name: "Dell XPS 13", price: 99999, category: "laptop", image: "https://placehold.co/400x400/C0E3F0/3E798D?text=Dell+XPS+13", description: "A compact and premium laptop with a stunning display and excellent build quality.", features: ["13.4-inch InfinityEdge Display", "Intel Core i7", "16GB RAM"] },
+            { name: "Lenovo Ideapad Slim 5", price: 64999, category: "laptop", image: "https://placehold.co/400x400/F0C6D3/8C5277?text=Lenovo+Ideapad", description: "A stylish and efficient laptop for students and professionals on the go.", features: ["14-inch OLED Display", "AMD Ryzen 7", "16GB RAM, 1TB SSD"] }
+        ];
+
+        const televisionData = [
+            { name: "Samsung Crystal 4K UHD", price: 32999, category: "television", image: "https://placehold.co/400x400/C1C0BC/525252?text=Samsung+4K+TV", description: "A smart TV with stunning 4K resolution and a sleek, modern design.", features: ["43-inch Crystal 4K", "Smart Hub", "Multiple HDMI Ports"] },
+            { name: "LG 55-inch QNED", price: 79999, category: "television", image: "https://placehold.co/400x400/ADD8E6/00008B?text=LG+QNED+TV", description: "Experience lifelike colors with Quantum Dot and NanoCell technology.", features: ["55-inch QNED Display", "α7 Gen5 AI Processor", "Dolby Vision"] },
+            { name: "Sony Bravia 4K LED", price: 49999, category: "television", image: "https://placehold.co/400x400/E6E6FA/4B0082?text=Sony+Bravia+TV", description: "Rich, vibrant colors and sharp detail powered by the X1 processor.", features: ["50-inch 4K HDR", "X1 4K Processor", "Google TV"] },
+            { name: "Mi 5A 4K Smart TV", price: 28999, category: "television", image: "https://placehold.co/400x400/D8BFD8/8B008B?text=Mi+TV", description: "An affordable 4K smart TV with great connectivity and sound.", features: ["55-inch 4K LED", "Dolby Audio", "PatchWall UI"] }
+        ];
+
+        // Combine all data for global search
+        const allProducts = [...phoneData, ...tabletData, ...laptopData, ...televisionData];
+
+        // Function to render product cards
+        function renderProducts(containerId, products) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = ''; // Clear previous content
+
+            products.forEach(product => {
+                const card = document.createElement('div');
+                card.classList.add('bg-white', 'rounded-xl', 'shadow-md', 'overflow-hidden', 'hover:shadow-lg', 'transition-transform', 'duration-300', 'transform', 'hover:-translate-y-1', 'flex', 'flex-col');
+                card.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}" class="w-full h-48 object-cover">
+                    <div class="p-6 flex flex-col justify-between flex-grow">
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">${product.name}</h3>
+                            <p class="text-gray-500 mb-4 text-sm">${product.description}</p>
+                            <ul class="text-gray-600 space-y-2 text-sm">
+                                ${product.features.map(feature => `<li><span class="font-semibold text-gray-700">✓</span> ${feature}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <div class="mt-4 flex items-center justify-between">
+                            <span class="text-2xl font-bold text-indigo-600">₹${product.price}</span>
+                            <button class="bg-indigo-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-indigo-700 transition duration-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const searchResultsSection = document.getElementById('searchResults');
+            const resultsContainer = document.getElementById('resultsListings');
+            const noResults = document.getElementById('noResults');
+
+            const allSections = document.querySelectorAll('section:not(#searchResults)');
+            const filteredProducts = allProducts.filter(product =>
+                product.name.toLowerCase().includes(searchTerm) ||
+                product.description.toLowerCase().includes(searchTerm) ||
+                product.features.some(feature => feature.toLowerCase().includes(searchTerm))
+            );
+
+            if (searchTerm.length > 0) {
+                searchResultsSection.classList.remove('hidden');
+                allSections.forEach(section => section.classList.add('hidden'));
+                if (filteredProducts.length === 0) {
+                    noResults.classList.remove('hidden');
+                    resultsContainer.innerHTML = '';
+                } else {
+                    noResults.classList.add('hidden');
+                    renderProducts('resultsListings', filteredProducts);
+                }
+            } else {
+                searchResultsSection.classList.add('hidden');
+                allSections.forEach(section => section.classList.remove('hidden'));
+                noResults.classList.add('hidden');
+                renderAllProducts();
+            }
+        });
+
+        // Initial render of all products on page load
+        function renderAllProducts() {
+            renderProducts('phoneListings', phoneData);
+            renderProducts('tabletListings', tabletData);
+            renderProducts('laptopListings', laptopData);
+            renderProducts('televisionListings', televisionData);
+        }
+
+        document.addEventListener('DOMContentLoaded', renderAllProducts);
+    </script>
+</body>
+</html>
